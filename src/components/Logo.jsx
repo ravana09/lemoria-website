@@ -40,9 +40,10 @@ export default function Logo({ size = 36, tone = 'deep' }) {
       <Mark size={size} tone={tone} />
       <span className="logo-type">
         <b style={gradient}>LEMORIA</b>
-        <small style={gradient} aria-label="Beyond Numbers">
-          {[...TAGLINE].map((ch, i) => <i key={i} aria-hidden="true">{ch === ' ' ? '' : ch}</i>)}
+        <small style={gradient} aria-hidden="true">
+          {[...TAGLINE].map((ch, i) => <i key={i}>{ch === ' ' ? '' : ch}</i>)}
         </small>
+        <span className="sr-only">Beyond Numbers</span>
       </span>
     </span>
   );

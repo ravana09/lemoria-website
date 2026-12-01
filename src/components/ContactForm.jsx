@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { submitEnquiry } from '../api.js';
-import { SITE } from '../data.js';
+import { FIRST_OPEN_SPACE, SITE, SPACE_OPTIONS } from '../data.js';
 import NiceSelect from './NiceSelect.jsx';
 
 // The workspace types in the dropdown. The label is what Lemoria sees in the email. "was" lists older names
@@ -20,7 +20,7 @@ const typeFor = (preset) => (WORKSPACE_TYPES.find((t) => t.label === preset || (
 
 // Sends the enquiry to the server, which emails Lemoria Luxe and sends the visitor a confirmation email.
 export default function ContactForm({ preset = '', title, className = '' }) {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', type: typeFor(preset), message: '', website: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', type: typeFor(preset), space: FIRST_OPEN_SPACE, message: '', website: '' });
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('idle');
   const [result, setResult] = useState(null);
@@ -64,6 +64,9 @@ export default function ContactForm({ preset = '', title, className = '' }) {
         {f('name', 'Full name', { type: 'text', autoComplete: 'name', placeholder: 'Enter your name' })}
         {f('email', 'Email address', { type: 'email', autoComplete: 'email', placeholder: 'Enter your email' })}
         {f('phone', 'Phone number', { type: 'tel', autoComplete: 'tel', placeholder: '+91' })}
+        <div className="field">
+          <NiceSelect id="cf-space" label="Space" options={SPACE_OPTIONS} value={form.space} onChange={(space) => setForm((x) => ({ ...x, space }))} />
+        </div>
         <div className="field">
           <NiceSelect id="cf-type" label="Workspace type" options={WORKSPACE_TYPES} value={form.type} onChange={(type) => setForm((x) => ({ ...x, type }))} />
         </div>

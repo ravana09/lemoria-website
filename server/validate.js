@@ -3,7 +3,7 @@
 export const MAX_BODY = 20 * 1024; // 20 KB is plenty for a form
 const KINDS = ['enquiry', 'seats', 'conference'];
 const FIELDS = { // allowed fields and their max length
-  kind: 20, type: 60, name: 100, company: 120, email: 160, phone: 20, message: 2000,
+  kind: 20, type: 60, space: 60, name: 100, company: 120, email: 160, phone: 20, message: 2000,
   seats: 4, seatType: 40, duration: 20, startDate: 10, cabin: 60, date: 10, start: 5, end: 5, hours: 2, people: 3, page: 200,
 };
 

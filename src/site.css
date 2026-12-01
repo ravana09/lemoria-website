@@ -144,7 +144,7 @@
 .hv .btns .ic { margin-right: 2px; }
 
 .qe { background: rgba(255, 255, 255, .97); color: var(--text); border-radius: 18px; padding: 28px; box-shadow: 0 30px 60px rgba(0, 0, 0, .28); display: grid; gap: 12px; animation: slideUp 1.2s var(--ease-out) both .35s; }
-.qe h3 { font-size: 22px; }
+.qe h2 { font-size: 22px; }
 .qe-sub { color: var(--muted); font-size: 14px; margin-top: -6px; }
 .qe-f { display: grid; gap: 5px; }
 .qe-f span { font-size: 13px; font-weight: 700; color: var(--ink); }
@@ -262,7 +262,7 @@ h3 { font-weight: 600; letter-spacing: -.005em; }
 /* Media and panels */
 .play-video { border-radius: var(--radius); box-shadow: none; }
 .qe { border-radius: var(--radius); box-shadow: 0 24px 60px rgba(0,0,0,.25); padding: 32px; }
-.qe h3 { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.1; }
+.qe h2 { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.1; }
 .qe-f input, .qe-f select { border-radius: 2px; }
 .map { border-radius: var(--radius); }
 
@@ -303,3 +303,8 @@ h3 { font-weight: 600; letter-spacing: -.005em; }
   .mnav-group a { color: #B7B4AD; }
   .mnav-group a .ic { color: var(--gold-light); }
 }
+/* hero: the video fades in over its poster photo once it is playing */
+.hv-media video.bg-video, video.bg-video { opacity: 0; transition: opacity .8s ease; }
+video.bg-video.is-on { opacity: 1; }
+/* text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

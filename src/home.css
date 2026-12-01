@@ -269,3 +269,7 @@ iframe.map { background: #F1EEE7; }
 .field .ns-label { font-size: 14px; }
 .field .ns-btn { min-height: 50px; }
 .cform.card { overflow: visible; } /* let the dropdown list show beyond the form card */
+/* dropdown options that cannot be chosen (e.g. a space whose slots are full) */
+.ns-list li.is-off { cursor: not-allowed; opacity: .6; }
+.ns-list li.is-off .ns-ic { background: #EEEAE2; color: var(--muted); }
+.ns-tag { flex: none; padding: 3px 8px; border-radius: 999px; background: #FBEEDC; color: #9A5B13; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }

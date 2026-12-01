@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { submitEnquiry } from '../api.js';
+import { FIRST_OPEN_SPACE, SPACE_OPTIONS } from '../data.js';
 import Icon from './Icon.jsx';
 import NiceSelect from './NiceSelect.jsx';
 
@@ -16,7 +17,7 @@ const NEEDS = [
 // Short enquiry form for the hero. Sends through the same email flow as the contact form
 // (Lemoria Luxe gets the enquiry, the visitor gets a confirmation).
 export default function QuickEnquiry() {
-  const [f, setF] = useState({ name: '', phone: '', email: '', type: NEEDS[0].label, website: '' });
+  const [f, setF] = useState({ name: '', phone: '', email: '', type: NEEDS[0].label, space: FIRST_OPEN_SPACE, website: '' });
   const [err, setErr] = useState('');
   const [state, setState] = useState('idle');
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
@@ -34,18 +35,19 @@ export default function QuickEnquiry() {
     return (
       <div className="qe qe-done" role="status">
         <span className="icbox"><Icon name="check" size={26} /></span>
-        <h3>Thank you, {f.name.split(' ')[0]}!</h3>
+        <h2>Thank you, {f.name.split(' ')[0]}!</h2>
         <p>We’ll call you shortly. A confirmation is on its way to {f.email}.</p>
       </div>
     );
   }
   return (
     <form className="qe" onSubmit={onSubmit} noValidate>
-      <h3>Reserve your space</h3>
+      <h2>Reserve your space</h2>
       <p className="qe-sub">We’ll call you back.</p>
       <label className="qe-f"><span>Name</span><input value={f.name} onChange={set('name')} autoComplete="name" placeholder="Your name" /></label>
       <label className="qe-f"><span>Phone</span><input value={f.phone} onChange={set('phone')} type="tel" autoComplete="tel" placeholder="+91" /></label>
       <label className="qe-f"><span>Email</span><input value={f.email} onChange={set('email')} type="email" autoComplete="email" placeholder="you@company.com" /></label>
+      <NiceSelect id="qe-space" label="Space" options={SPACE_OPTIONS} value={f.space} onChange={(space) => setF((x) => ({ ...x, space }))} />
       <NiceSelect id="qe-need" label="I’m looking for" options={NEEDS} value={f.type} onChange={(type) => setF((x) => ({ ...x, type }))} />
       <div className="hp" aria-hidden="true"><input tabIndex={-1} autoComplete="off" value={f.website} onChange={set('website')} /></div>
       {err && <p className="err" role="alert">{err}</p>}

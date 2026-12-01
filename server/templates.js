@@ -11,7 +11,7 @@ const BRAND = {
 };
 
 const LABELS = {
-  received: 'Received on', kind: 'Request', type: 'Enquiry type', name: 'Name', company: 'Company', email: 'Email', phone: 'Phone',
+  received: 'Received on', kind: 'Request', type: 'Enquiry type', space: 'Space', name: 'Name', company: 'Company', email: 'Email', phone: 'Phone',
   seats: 'Seats', seatType: 'Seat type', duration: 'Duration', startDate: 'Start date',
   cabin: 'Conference cabin', date: 'Date', start: 'Start time', end: 'End time', hours: 'Hours', people: 'Attendees',
   message: 'Message', page: 'Sent from page',

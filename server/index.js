@@ -30,7 +30,10 @@ async function serveFile(req, res) {
     const body = await readFile(file);
     const type = TYPES[extname(file)] || 'application/octet-stream';
     res.setHeader('Content-Type', type);
-    res.setHeader('Cache-Control', file.includes(`${join(ROOT, 'assets')}`) ? 'public, max-age=31536000, immutable' : 'no-cache');
+    // Built files have a fingerprint in their name: keep for a year. Photos, videos and icons: a week. Pages: always check.
+    const ext = extname(file);
+    res.setHeader('Cache-Control', file.includes(`${join(ROOT, 'assets')}`) ? 'public, max-age=31536000, immutable'
+      : /^\.(jpe?g|png|webp|avif|gif|svg|ico|mp4|webm|woff2?)$/.test(ext) ? 'public, max-age=604800' : 'no-cache');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Accept-Ranges', 'bytes');
     // Videos need partial ("range") responses: iPhones (Safari) will not play a video from a server that cannot send them.

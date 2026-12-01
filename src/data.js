@@ -4,7 +4,7 @@
 export const SITE = {
   name: 'Lemoria Luxe',
   tagline: 'Beyond Numbers',
-  url: 'https://lemoria-website.pradeep09sathish.workers.dev', // TODO: change to the custom domain when it is connected
+  url: 'https://lemoria.space',
   phone: '+91 73580 07200', // also update server/templates.js
   whatsapp: '917358007200', // country code + number, digits only
   email: 'info@lemoria.space',
@@ -28,6 +28,10 @@ export const LOCATIONS = [
     hours: SITE.hours, // TODO: confirm the opening hours at Lemoria Home
     geo: { lat: 11.0231336, lng: 76.9978753 }, mapsUrl: 'https://maps.app.goo.gl/wvnWv6zYcEt2WWe28', status: 'full' },
 ];
+// The spaces for the forms' "Space" dropdown. A space that is full (or not open yet) is shown but cannot be chosen.
+const SPACE_TAG = { full: 'Slots full', soon: 'Opening soon' };
+export const SPACE_OPTIONS = LOCATIONS.map((p) => ({ label: p.name, icon: 'pin', note: p.area, disabled: p.status !== 'open', tag: SPACE_TAG[p.status] }));
+export const FIRST_OPEN_SPACE = (SPACE_OPTIONS.find((o) => !o.disabled) || SPACE_OPTIONS[0]).label;
 export const embedFor = ({ lat, lng }) => `https://www.google.com/maps?q=${lat},${lng}&z=17&output=embed`;
 export const directionsFor = (place) => place.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${place.geo.lat},${place.geo.lng}`;
 export const waFor = (text) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;

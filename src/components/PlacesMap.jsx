@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import { embedFor } from '../data.js';
+import useWhenNear from './useWhenNear.js';
 
 // One Google Map per space, stacked on top of each other. Choosing another space "flies" the camera there:
 // the current map pulls back and slides away while the next one glides in from the side where that space
 // really is (east, north-west …), then a gold ring pulses on the pin and its name appears above it.
-// All the maps start loading as soon as the page opens, so switching between spaces is instant. Until Google's
+// All the maps start loading as soon as the visitor starts scrolling (or the section is near), so switching
+// between spaces is instant, without slowing down the first screen. Until Google's
 // map has arrived, a "Loading map…" panel shows instead of a blank grey box.
 export default function PlacesMap({ places, active, className = '' }) {
   const [loaded, setLoaded] = useState(0); // how many of the maps have been given their address
@@ -14,13 +16,15 @@ export default function PlacesMap({ places, active, className = '' }) {
   const [moves, setMoves] = useState(0); // counts journeys, so the animation restarts every time
   const prev = useRef(active);
 
-  // Start every map as soon as the page opens (Google's map takes a few seconds to arrive, so it should be
-  // well on its way by the time the visitor scrolls down). Set on mount so the "ready" signal is never missed.
+  // Start every map once the visitor begins scrolling (Google's map takes a few seconds to arrive, so it should be
+  // well on its way by the time they reach it), but not during the first load of the page.
+  const box = useRef(null);
+  const near = useWhenNear(box);
   const [ready, setReady] = useState({});
-  useEffect(() => { setLoaded(places.length); }, [places.length]);
+  useEffect(() => { if (near) setLoaded(places.length); }, [near, places.length]);
   // If Google never reports back (blocked, offline), stop showing "Loading map…" after a while.
   const [gaveUp, setGaveUp] = useState(false);
-  useEffect(() => { const t = window.setTimeout(() => setGaveUp(true), 12000); return () => window.clearTimeout(t); }, []);
+  useEffect(() => { if (!near) return undefined; const t = window.setTimeout(() => setGaveUp(true), 12000); return () => window.clearTimeout(t); }, [near]);
 
   // A different space was chosen: work out which way to travel, and make sure that map is loading.
   useEffect(() => {
@@ -40,7 +44,6 @@ export default function PlacesMap({ places, active, className = '' }) {
   // The name label sits above the pin, which Google always draws in the middle of the map. When the visitor
   // drags or zooms the map themselves (the map takes the focus), the label hides so it never points at the
   // wrong spot; it comes back when they choose a space.
-  const box = useRef(null);
   const [touched, setTouched] = useState(false);
   useEffect(() => { setTouched(false); }, [active]);
   useEffect(() => {
@@ -64,7 +67,7 @@ export default function PlacesMap({ places, active, className = '' }) {
           title={`Map to ${p.name}, ${p.area}, Coimbatore`}
           src={i < loaded ? embedFor(p.geo) : undefined}
           referrerPolicy="no-referrer-when-downgrade"
-          onLoad={() => setReady((r) => (r[p.id] ? r : { ...r, [p.id]: true }))}
+          onLoad={i < loaded ? () => setReady((r) => (r[p.id] ? r : { ...r, [p.id]: true })) : undefined}
           tabIndex={i === active ? 0 : -1}
           aria-hidden={i === active ? undefined : 'true'}
         />

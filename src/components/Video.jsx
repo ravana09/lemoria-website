@@ -1,18 +1,29 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Silent, looping background video (hero). Shows the poster image if the visitor prefers reduced motion.
+// Visitors who asked to save data, or are on a very slow connection, keep the still image only.
+const saveData = () => { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))); };
+
+// Silent, looping background video (hero). The poster photo is a normal image in the page, loaded first with
+// high priority, so the first screen appears quickly. The video only starts downloading once the page has
+// finished loading, then fades in over the photo. Reduced motion or save-data: the photo stays.
 export function BgVideo({ src, poster, className = '' }) {
   const ref = useRef(null);
+  const [on, setOn] = useState(false);
   useEffect(() => {
     const v = ref.current;
-    if (!v) return;
-    if (reducedMotion()) { v.pause(); return; }
-    v.play().catch(() => { /* autoplay blocked: the poster stays visible */ });
-  }, []);
+    if (!v || reducedMotion() || saveData()) return undefined;
+    let t;
+    const start = () => { t = window.setTimeout(() => { v.src = src; v.play().then(() => setOn(true)).catch(() => { /* autoplay blocked: photo stays */ }); }, 300); };
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+    return () => { window.removeEventListener('load', start); window.clearTimeout(t); };
+  }, [src]);
   return (
-    <video ref={ref} className={`bg-video ${className}`} src={src} poster={poster} muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
+    <>
+      <img className={`bg-video bg-poster ${className}`} src={poster} alt="" fetchpriority="high" decoding="async" aria-hidden="true" />
+      <video ref={ref} className={`bg-video ${on ? 'is-on' : ''} ${className}`} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+    </>
   );
 }
 

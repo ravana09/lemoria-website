@@ -5,7 +5,8 @@ import Icon from './Icon.jsx';
 // its icon; the list shows an icon, name and short note for each option, with a tick on the chosen one.
 // Works with the mouse, touch and keyboard (arrows, Home/End, Enter, Escape) and closes when you tap outside.
 // It opens upwards when there is not enough room below inside its section (e.g. at the bottom of the hero).
-// options: [{ label, icon, note }] — the label is the value that is sent.
+// options: [{ label, icon, note, disabled?, tag? }] — the label is the value that is sent. A disabled option is shown
+// greyed out with its tag (e.g. "Slots full") and cannot be chosen by click, tap or keyboard.
 export default function NiceSelect({ id, label, options, value, onChange, className = '' }) {
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState(false);
@@ -24,7 +25,9 @@ export default function NiceSelect({ id, label, options, value, onChange, classN
     setHi(index);
     setOpen(true);
   };
-  const choose = (i) => { onChange(options[i].label); setOpen(false); btn.current.focus(); };
+  const choose = (i) => { if (options[i].disabled) return; onChange(options[i].label); setOpen(false); btn.current.focus(); };
+  // the next option that can be chosen, moving by step (+1 down, -1 up) from i
+  const nextOk = (i, step) => { for (let j = i + step; j >= 0 && j < options.length; j += step) if (!options[j].disabled) return j; return i; };
 
   useEffect(() => {
     if (!open) return undefined;
@@ -37,10 +40,10 @@ export default function NiceSelect({ id, label, options, value, onChange, classN
   const onKey = (e) => {
     if (!open && ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); openList(); return; }
     if (!open) return;
-    if (e.key === 'ArrowDown') { e.preventDefault(); setHi((i) => Math.min(options.length - 1, i + 1)); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); setHi((i) => Math.max(0, i - 1)); }
-    else if (e.key === 'Home') { e.preventDefault(); setHi(0); }
-    else if (e.key === 'End') { e.preventDefault(); setHi(options.length - 1); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); setHi((i) => nextOk(i, 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setHi((i) => nextOk(i, -1)); }
+    else if (e.key === 'Home') { e.preventDefault(); setHi(nextOk(-1, 1)); }
+    else if (e.key === 'End') { e.preventDefault(); setHi(nextOk(options.length, -1)); }
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(hi); }
     else if (e.key === 'Escape' || e.key === 'Tab') { setOpen(false); }
   };
@@ -63,11 +66,13 @@ export default function NiceSelect({ id, label, options, value, onChange, classN
           {options.map((o, i) => (
             <li
               key={o.label} id={`${id}-opt-${i}`} role="option" aria-selected={o.label === current.label}
-              className={i === hi ? 'is-hi' : ''}
-              onPointerEnter={() => setHi(i)} onClick={() => choose(i)}
+              aria-disabled={o.disabled || undefined}
+              className={`${i === hi ? 'is-hi' : ''} ${o.disabled ? 'is-off' : ''}`}
+              onPointerEnter={() => { if (!o.disabled) setHi(i); }} onClick={() => choose(i)}
             >
               <span className="ns-ic"><Icon name={o.icon} size={18} /></span>
               <span className="ns-txt"><b>{o.label}</b>{o.note && <small>{o.note}</small>}</span>
+              {o.tag && <span className="ns-tag">{o.tag}</span>}
               {o.label === current.label && <Icon name="check" size={18} className="ns-tick" />}
             </li>
           ))}

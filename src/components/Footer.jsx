@@ -20,14 +20,14 @@ export default function Footer() {
               <p>Premium coworking and managed offices on Gandhipuram, Coimbatore.</p>
               <p className="ft-hours"><Icon name="clock" size={16} />{SITE.hours}</p>
             </div>
-            <div><h4>Workspaces</h4>{WORKSPACE_MENU.slice(0, 5).map((m) => <Link key={m.to} to={m.to}>{m.title}</Link>)}</div>
-            <div><h4>Lemoria Luxe</h4><Link to="/about">About</Link><Link to="/amenities">Amenities</Link>
+            <div><h2 className="ft-h">Workspaces</h2>{WORKSPACE_MENU.slice(0, 5).map((m) => <Link key={m.to} to={m.to}>{m.title}</Link>)}</div>
+            <div><h2 className="ft-h">Lemoria Luxe</h2><Link to="/about">About</Link><Link to="/amenities">Amenities</Link>
             {/* <Link to="/plans">Plans</Link>
             <Link to="/gallery">Gallery</Link> */}
             <Link to="/faq">FAQ</Link></div>
-            <div><h4>Help</h4><Link to="/contact">Contact</Link><Link to="/book">Book online</Link><a href="#">Privacy policy</a></div>
+            <div><h2 className="ft-h">Help</h2><Link to="/contact">Contact</Link><Link to="/book">Book online</Link><a href="#">Privacy policy</a></div>
             <div className="f-contact">
-              <h4>Contact</h4>
+              <h2 className="ft-h">Contact</h2>
               <a href={tel} aria-label={`Call ${SITE.phone}`}><Icon name="phone" size={16} />{SITE.phone}</a>
               <a href={GMAIL_LINK} target="_blank" rel="noreferrer" aria-label={`Email ${SITE.email} in Gmail`}><Icon name="mail" size={16} />{SITE.email}</a>
               <a href={MAP_LINK} target="_blank" rel="noreferrer" aria-label="Open our location in Google Maps"><Icon name="pin" size={16} />{SITE.address}</a>
