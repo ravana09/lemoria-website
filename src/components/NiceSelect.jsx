@@ -57,7 +57,7 @@ export default function NiceSelect({ id, label, options, value, onChange, classN
         aria-activedescendant={open ? `${id}-opt-${hi}` : undefined}
         onClick={() => (open ? setOpen(false) : openList())} onKeyDown={onKey}
       >
-        <span className="ns-ic"><Icon name={current.icon} size={18} /></span>
+        {current.icon && <span className="ns-ic"><Icon name={current.icon} size={18} /></span>}
         <span className="ns-value" id={`${id}-value`}>{current.label}</span>
         <Icon name="down" size={18} className="ns-chev" />
       </button>
@@ -70,7 +70,7 @@ export default function NiceSelect({ id, label, options, value, onChange, classN
               className={`${i === hi ? 'is-hi' : ''} ${o.disabled ? 'is-off' : ''}`}
               onPointerEnter={() => { if (!o.disabled) setHi(i); }} onClick={() => choose(i)}
             >
-              <span className="ns-ic"><Icon name={o.icon} size={18} /></span>
+              {o.icon && <span className="ns-ic"><Icon name={o.icon} size={18} /></span>}
               <span className="ns-txt"><b>{o.label}</b>{o.note && <small>{o.note}</small>}</span>
               {o.tag && <span className="ns-tag">{o.tag}</span>}
               {o.label === current.label && <Icon name="check" size={18} className="ns-tick" />}

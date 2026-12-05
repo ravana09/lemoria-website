@@ -9,6 +9,8 @@ import Gallery from './pages/Gallery.jsx';
 import Contact from './pages/Contact.jsx';
 import Book from './pages/Book.jsx';
 import FaqPage from './pages/Faq.jsx';
+import Partners from './pages/Partners.jsx';
+import PartnerEnquiry from './pages/PartnerEnquiry.jsx';
 import { SPACES } from './data.js';
 
 export default function App() {
@@ -26,6 +28,8 @@ export default function App() {
         <Route path="amenities" element={<Amenities />} />
         <Route path="gallery" element={<Gallery />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="partners" element={<Partners />} />
+        <Route path="partner-enquiry" element={<PartnerEnquiry />} />
         <Route path="*" element={<Home />} />
       </Route>
     </Routes>

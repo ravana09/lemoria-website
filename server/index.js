@@ -15,6 +15,10 @@ const TYPES = {
   '.mp4': 'video/mp4', '.webm': 'video/webm',
 };
 
+// Startup check: which mail settings this server can see. Names only, never the values (no secrets in logs).
+// Catches a secret that was not passed to the app, or one saved with a typo (e.g. "Mail_To" or "MAIL_TO ").
+console.log('[mail] settings found:', Object.keys(process.env).filter((k) => /mail|smtp/i.test(k)).map((k) => JSON.stringify(k)).join(', ') || 'none');
+
 // In production, refuse to "succeed" without real SMTP settings.
 const api = createApiHandler(process.env, { allowDryRun: process.env.MAIL_DRY_RUN === 'true' });
 

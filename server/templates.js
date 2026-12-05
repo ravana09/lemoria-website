@@ -16,7 +16,16 @@ const LABELS = {
   cabin: 'Conference cabin', date: 'Date', start: 'Start time', end: 'End time', hours: 'Hours', people: 'Attendees',
   message: 'Message', page: 'Sent from page',
 };
-const KIND_TITLES = { enquiry: 'Enquiry', seats: 'Seat booking request', conference: 'Conference cabin booking request' };
+// Partner enquiries: the details in two groups, in this order.
+const PARTNER_CONTACT = { received: 'Received on', partnerType: 'Partner type', name: 'Name', company: 'Company', phone: 'Phone', email: 'Email' };
+const PARTNER_DETAILS = {
+  spaces: 'Number of spaces', area: 'Total area', capacity: 'Seats it can hold', floors: 'Floors', locality: 'Locality',
+  propertyType: 'Property type', condition: 'Condition', availableFrom: 'Available from', model: 'Preferred model', facilities: 'Facilities',
+  referSeats: 'Seats they can refer a month', registration: 'Registration no.', teamSeats: 'Seats needed', fromWhen: 'From when',
+  offer: 'What they offer', message: 'Message', page: 'Sent from page',
+};
+const DETAILS_TITLE = { 'Space owner': 'About the space', 'Channel partner': 'About their clients', 'Corporate team': 'About the team' };
+const KIND_TITLES = { enquiry: 'Enquiry', seats: 'Seat booking request', conference: 'Conference cabin booking request', partner: 'Partner enquiry' };
 
 // Date and time the enquiry was received, in Indian time, e.g. "Mon, 16 Nov 2026, 4:35 PM IST".
 export function receivedAt(date = new Date()) {
@@ -29,8 +38,8 @@ export function receivedAt(date = new Date()) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const oneLine = (s) => String(s).replace(/[\r\n]+/g, ' ').trim();
 
-function rows(data) {
-  return Object.entries(LABELS)
+function rows(data, labels = LABELS) {
+  return Object.entries(labels)
     .filter(([k]) => data[k] !== undefined && data[k] !== '' && k !== 'kind')
     .map(([k, label]) => [label, String(data[k])]);
 }
@@ -54,7 +63,57 @@ ${bodyHtml}
 </table></td></tr></table></body></html>`;
 }
 
+// "2027-02" (from a month picker) -> "February 2027"
+const month = (v) => {
+  const m = /^(\d{4})-(\d{2})$/.exec(v || '');
+  return m ? `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(m[2]) - 1]} ${m[1]}` : v;
+};
+const partnerData = (data) => ({
+  ...data,
+  area: data.area && /^\d[\d,]*$/.test(data.area) ? `${Number(data.area.replace(/,/g, '')).toLocaleString('en-IN')} sq ft` : data.area,
+  availableFrom: month(data.availableFrom),
+  fromWhen: month(data.fromWhen),
+});
+const section = (title) => `<p style="margin:18px 0 6px;font-size:12px;font-weight:700;letter-spacing:1px;color:${BRAND.gold};text-transform:uppercase">${esc(title)}</p>`;
+
+function buildPartnerOwnerEmail(raw) {
+  const data = partnerData(raw);
+  const contact = rows(data, PARTNER_CONTACT);
+  const details = rows(data, PARTNER_DETAILS);
+  const type = data.partnerType || 'Partner';
+  return {
+    subject: oneLine(`New partner enquiry: ${type} — ${data.name}`),
+    text: `Partner enquiry from the Lemoria Luxe website\n\n${[...contact, ...details].map(([l, v]) => `${l}: ${v}`).join('\n')}\n\nReply to this email to answer ${data.name} directly.`,
+    html: layout('New partner enquiry from the website',
+      `<p style="margin:0 0 4px;font-size:15px;line-height:1.6;color:#4A453D">Reply to this email to answer <b>${esc(data.name)}</b> directly.</p>${section('Contact')}${htmlTable(contact)}${details.length ? section(DETAILS_TITLE[type] || 'Details') + htmlTable(details) : ''}`),
+  };
+}
+
+function buildPartnerCustomerEmail(raw) {
+  const data = partnerData(raw);
+  const first = oneLine(data.name).split(' ')[0];
+  const owner = data.partnerType === 'Space owner';
+  const shared = rows(data, { partnerType: 'Partner type', company: 'Company', spaces: 'Number of spaces', area: 'Total area', capacity: 'Seats it can hold', locality: 'Locality', model: 'Preferred model', referSeats: 'Seats you can refer a month', teamSeats: 'Seats needed', fromWhen: 'From when', offer: 'What you offer' });
+  const intro = owner
+    ? 'Thank you for your interest in partnering with Lemoria Luxe. Our partnerships team has your details and will call you within 2 working days to talk about your space and arrange a site visit.'
+    : 'Thank you for your interest in partnering with Lemoria Luxe. Our partnerships team has your details and will call you within 2 working days.';
+  const steps = owner
+    ? ['We review your details', 'We call you to understand your plans', 'We visit the site and share a proposal']
+    : ['We review your details', 'We call you to understand what you have in mind', 'We agree the next steps together'];
+  return {
+    subject: 'Thank you for your partner enquiry — Lemoria Luxe',
+    text: `Hi ${first},\n\n${intro}\n\nWhat you shared:\n${shared.map(([l, v]) => `${l}: ${v}`).join('\n')}\n\nWhat happens next:\n${steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\n${owner ? 'Have photos or a floor plan? Simply reply to this email and attach them.\n\n' : ''}Warm regards,\nPartnerships Team, Lemoria Luxe\n${BRAND.phone}`,
+    html: layout(`Thank you, ${first}!`,
+      `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#4A453D">${esc(intro)}</p>
+${section('What you shared')}${htmlTable(shared)}
+${section('What happens next')}<p style="margin:0;font-size:15px;line-height:1.8;color:#4A453D">${steps.map((s, i) => `${i + 1}. ${esc(s)}`).join('<br>')}</p>
+${owner ? '<p style="margin:22px 0 0;font-size:15px;line-height:1.6;color:#4A453D">Have photos or a floor plan? Simply reply to this email and attach them.</p>' : ''}
+<p style="margin:22px 0 0;font-size:15px;color:#4A453D">Warm regards,<br><b>Partnerships Team, Lemoria Luxe</b></p>`),
+  };
+}
+
 export function buildOwnerEmail(data) {
+  if (data.kind === 'partner') return buildPartnerOwnerEmail(data);
   const kind = KIND_TITLES[data.kind] || 'Enquiry';
   const what = data.type || data.cabin || (data.seats ? `${data.seats} seat(s)` : '');
   const list = rows(data);
@@ -67,6 +126,7 @@ export function buildOwnerEmail(data) {
 }
 
 export function buildCustomerEmail(data) {
+  if (data.kind === 'partner') return buildPartnerCustomerEmail(data);
   const first = oneLine(data.name).split(' ')[0];
   const kind = KIND_TITLES[data.kind] || 'Enquiry';
   const list = rows(data).filter(([l]) => !['Sent from page'].includes(l));

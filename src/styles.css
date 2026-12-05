@@ -83,7 +83,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hd3 .hd-right { justify-self: end; }
 .hd3 .hd-right .nav { margin-right: 10px; }
 .hd3 .hd-in > .nav { justify-self: start; }
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .nav, .hd-right .btn { display: none; }
   .burger { display: flex; }
   .hd3 .hd-in { grid-template-columns: auto 1fr auto; } .hd3 .hd-logo { grid-column: 1; justify-self: start; } .hd3 .hd-right { grid-column: 3; }

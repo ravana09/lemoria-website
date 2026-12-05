@@ -296,7 +296,7 @@ h3 { font-weight: 600; letter-spacing: -.005em; }
 .nav > a:hover, .nav-dd > button:hover, .nav > a.active, .nav-dd > button.active { color: var(--gold-light); }
 .burger { background: transparent; border-color: rgba(255, 255, 255, .22); }
 .burger span { background: #fff; }
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .is-open .mnav { background: var(--ink); border-top-color: rgba(255, 255, 255, .08); }
   .mnav > a:not(.btn), .mnav-group > span { color: #fff; border-bottom-color: rgba(255, 255, 255, .1); }
   .mnav-group { border-bottom-color: rgba(255, 255, 255, .1); }

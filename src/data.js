@@ -66,9 +66,26 @@ export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/amenities', label: 'Amenities' },
-  { label: 'Workspaces', menu: true },
+  { label: 'Partners', menu: 'partners' },
+  { label: 'Workspaces', menu: 'ws' },
   { to: '/faq', label: 'FAQ' },
 ];
+// ---- Partners ----
+// The ways to partner with Lemoria. `id` is the section on /partners and the value preset in the partner form
+// (/partner-enquiry?type=owner). The title is what Lemoria sees in the email.
+export const PARTNER_TYPES = [
+  { id: 'owner', anchor: 'space-owners', title: 'Space owner', menu: 'Space owners', icon: 'building', text: 'Turn your building or floor into a managed Lemoria workspace.', featured: true },
+  { id: 'channel', anchor: 'channel-partners', title: 'Channel partner', menu: 'Channel partners', icon: 'handshake', text: 'Introduce teams looking for desks or offices and earn on every deal.' },
+  { id: 'corporate', anchor: 'corporate-teams', title: 'Corporate team', menu: 'Corporate teams', icon: 'users', text: 'Seats or a whole private office for your team, on one simple agreement.' },
+  { id: 'supplier', anchor: 'suppliers', title: 'Supplier', menu: 'Suppliers', icon: 'tools', text: 'Furniture, interiors, IT, housekeeping, café and more.' },
+  { id: 'brand', anchor: 'brands-events', title: 'Brand / events', menu: 'Brands & events', icon: 'spark', text: 'Host meetups, launches and workshops, or reach our members.' },
+];
+export const PARTNER_MENU = [
+  { to: '/partners', icon: 'handshake', title: 'Partners', text: 'All the ways to work with us' },
+  ...PARTNER_TYPES.map((t) => ({ to: `/partners#${t.anchor}`, icon: t.icon, title: t.menu, text: t.text })),
+];
+export const PARTNER_FORM = '/partner-enquiry';
+
 export const TOUR_LINK = '/contact?type=Book a tour';
 // WhatsApp chat with a friendly pre-filled message.
 export const WA_LINK = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hi Lemoria Luxe, I would like to know more about your coworking space.')}`;

@@ -17,6 +17,8 @@ const REVEAL = [
   '.bk-step', '.bk-summary', '.tabs', '.exp4-panel',
   // home sections
   '.pr3-item', '.am4-list li', '.stp4-list li', '.loc2-card',
+  // partners
+  '.pt-type', '.pt-model', '.pt-strip figure', '.pt-promise-list li', '.pt-steps li', '.pt-trust-in > div',
 ].join(',');
 // Media that fades and settles into place instead of sliding.
 // (Maps are left out: they show straight away.)

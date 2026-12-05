@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { GMAIL_LINK, MAP_LINK, SITE, WORKSPACE_MENU } from '../data.js';
+import { GMAIL_LINK, MAP_LINK, PARTNER_MENU, SITE, WORKSPACE_MENU } from '../data.js';
 import Icon from './Icon.jsx';
 import Logo from './Logo.jsx';
 import FooterArt from './FooterArt.jsx';
@@ -7,7 +7,7 @@ import FooterArt from './FooterArt.jsx';
 const tel = `tel:${SITE.phone.replace(/\s/g, '')}`;
 const year = new Date().getFullYear();
 
-// Line-art illustration on white, then the dark footer: brand + 4 link columns, copyright and social links.
+// Line-art illustration on white, then the dark footer: brand + 5 link columns, copyright and social links.
 export default function Footer() {
   return (
     <>
@@ -25,6 +25,7 @@ export default function Footer() {
             {/* <Link to="/plans">Plans</Link>
             <Link to="/gallery">Gallery</Link> */}
             <Link to="/faq">FAQ</Link></div>
+            <div><h2 className="ft-h">Partnerships</h2>{PARTNER_MENU.filter((m) => m.title !== 'Corporate teams').map((m) => <Link key={m.to} to={m.to}>{m.title}</Link>)}</div>
             <div><h2 className="ft-h">Help</h2><Link to="/contact">Contact</Link><Link to="/book">Book online</Link><a href="#">Privacy policy</a></div>
             <div className="f-contact">
               <h2 className="ft-h">Contact</h2>

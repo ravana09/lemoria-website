@@ -115,7 +115,7 @@ img { max-width: 100%; height: auto; }
 /* tablets */
 
 /* small laptops: keep the split header from crowding */
-@media (min-width: 1001px) and (max-width: 1180px) {
+@media (min-width: 1101px) and (max-width: 1300px) {
   .nav { gap: 22px; }
   .nav > a, .nav-dd > button { font-size: 16px; }
   .hd-right { gap: 14px; }

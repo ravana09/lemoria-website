@@ -19,5 +19,8 @@ async function post(payload) {
 // Contact form: name, email, phone, type, message.
 export const submitEnquiry = (data) => post({ kind: 'enquiry', ...data });
 
+// Partner form (/partner-enquiry).
+export const submitPartner = (data) => post({ kind: 'partner', ...data });
+
 // Booking page: kind is 'seats' or 'conference'.
 export const submitBooking = (data) => post(data);

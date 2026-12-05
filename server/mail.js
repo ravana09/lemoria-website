@@ -80,16 +80,24 @@ export function createMailer(env) {
       ...(replyTo ? { replyTo } : {})
     };
 
-    const response = await fetch(GATEWAY_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(30000)
-    });
+    let response;
+    try {
+      response = await fetch(GATEWAY_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(30000)
+      });
+    } catch (err) {
+      // e.g. ECONNREFUSED = nothing is listening at the gateway address on this server
+      throw new Error(`GoDaddy email gateway unreachable at ${GATEWAY_URL}: ${err.cause?.code || ''} ${err.cause?.message || err.message}`);
+    }
 
-    const result = await response.json();
+    const raw = await response.text();
+    let result;
+    try { result = JSON.parse(raw); } catch { result = { body: raw.slice(0, 300) }; }
 
     if (!response.ok) {
       throw new Error(
