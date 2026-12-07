@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { submitEnquiry } from '../api.js';
 import { FIRST_OPEN_SPACE, SITE, SPACE_OPTIONS } from '../data.js';
 import NiceSelect from './NiceSelect.jsx';
@@ -74,7 +75,7 @@ export default function ContactForm({ preset = '', title, className = '' }) {
         {/* honeypot: hidden from people, bots fill it in and are ignored */}
         <div className="hp" aria-hidden="true"><label htmlFor="cf-website">Website</label><input id="cf-website" tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} /></div>
       </div>
-      <p className="note">By submitting, you agree to our Terms and Privacy Policy. We reply within one business day.</p>
+      <p className="note">By submitting, you agree to our <Link to="/privacy-policy">Privacy policy</Link>. We reply within one business day.</p>
       <button className="btn btn-primary" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Submit'}</button>
       {state === 'error' && <p className="err" role="alert">{failMsg || 'Something went wrong.'} You can also call us on {SITE.phone}.</p>}
     </form>

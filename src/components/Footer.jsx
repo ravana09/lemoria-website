@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { GMAIL_LINK, MAP_LINK, PARTNER_MENU, SITE, WORKSPACE_MENU } from '../data.js';
+import { GMAIL_LINK, MAP_LINK, PARTNER_MENU, SITE, WA_LINK, WORKSPACE_MENU } from '../data.js';
 import Icon from './Icon.jsx';
 import Logo from './Logo.jsx';
 import FooterArt from './FooterArt.jsx';
@@ -26,7 +26,7 @@ export default function Footer() {
             <Link to="/gallery">Gallery</Link> */}
             <Link to="/faq">FAQ</Link></div>
             <div><h2 className="ft-h">Partnerships</h2>{PARTNER_MENU.filter((m) => m.title !== 'Corporate teams').map((m) => <Link key={m.to} to={m.to}>{m.title}</Link>)}</div>
-            <div><h2 className="ft-h">Help</h2><Link to="/contact">Contact</Link><Link to="/book">Book online</Link><a href="#">Privacy policy</a></div>
+            <div><h2 className="ft-h">Help</h2><Link to="/contact">Contact</Link><Link to="/book">Book online</Link><Link to="/privacy-policy">Privacy policy</Link></div>
             <div className="f-contact">
               <h2 className="ft-h">Contact</h2>
               <a href={tel} aria-label={`Call ${SITE.phone}`}><Icon name="phone" size={16} />{SITE.phone}</a>
@@ -37,10 +37,9 @@ export default function Footer() {
           <div className="f-bottom">
             <span>Copyright © {year} {SITE.name}. All rights reserved.</span>
             <div className="social">
-              {/* TODO: add the real social media links */}
-              <a href="#" aria-label="Instagram"><Icon name="insta" size={18} /></a>
-              <a href="#" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>
-              <a href="#" aria-label="Facebook"><Icon name="facebook" size={18} /></a>
+              <a href={GMAIL_LINK} target="_blank" rel="noreferrer" aria-label={`Email ${SITE.email}`}><Icon name="mail" size={18} /></a>
+              <a href={tel} aria-label={`Call ${SITE.phone}`}><Icon name="phone" size={18} /></a>
+              <a href={WA_LINK} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><Icon name="whatsapp" size={18} /></a>
             </div>
         </div>
       </div>

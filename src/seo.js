@@ -19,9 +19,10 @@ export const ROUTES = {
   '/memberships': ['Coworking Plans in Coimbatore | Lemoria Luxe', 'Flexible coworking plans at Lemoria Luxe, Coimbatore: flexi seats, dedicated seats, private offices and virtual offices.'],
   '/partners': ['Partner with Lemoria Luxe | Coworking in Coimbatore', 'Own a building, refer clients, supply offices or host events? Partner with Lemoria Luxe, the premium coworking brand in Coimbatore. Revenue share, management or lease.'],
   '/partner-enquiry': ['Partner Enquiry | Lemoria Luxe, Coimbatore', 'Tell us about your space, clients or business. The Lemoria Luxe partnerships team calls you within 2 working days.'],
+  '/privacy-policy': ['Privacy Policy | Lemoria Luxe, Coimbatore', 'How Lemoria Luxe collects, uses and protects your personal information when you visit our website, send an enquiry or book a workspace in Coimbatore.'],
   '/gallery': ['Photos of Lemoria Luxe Coworking Space, Coimbatore', 'Take a look inside Lemoria Luxe premium coworking space on Gandhipuram, Coimbatore: the workspace, private offices and conference room.'],
 };
-export const NAMES = { '/workspace': 'Hot Desks & Dedicated Seats', '/private-cabins': 'Private Offices', '/conference-cabins': 'Conference Room', '/day-pass': 'Day Pass', '/virtual-office': 'Virtual Office', '/amenities': 'Amenities', '/faq': 'FAQ', '/about': 'About', '/contact': 'Contact', '/book': 'Book online', '/plans': 'Plans', '/memberships': 'Plans', '/gallery': 'Gallery', '/partners': 'Partners', '/partner-enquiry': 'Partner enquiry' };
+export const NAMES = { '/workspace': 'Hot Desks & Dedicated Seats', '/private-cabins': 'Private Offices', '/conference-cabins': 'Conference Room', '/day-pass': 'Day Pass', '/virtual-office': 'Virtual Office', '/amenities': 'Amenities', '/faq': 'FAQ', '/about': 'About', '/contact': 'Contact', '/book': 'Book online', '/plans': 'Plans', '/memberships': 'Plans', '/gallery': 'Gallery', '/partners': 'Partners', '/partner-enquiry': 'Partner enquiry', '/privacy-policy': 'Privacy policy' };
 
 export const canonical = (pathname) => `${SITE.url}${pathname === '/' ? '/' : pathname}`;
 

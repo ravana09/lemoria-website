@@ -11,6 +11,7 @@ import Book from './pages/Book.jsx';
 import FaqPage from './pages/Faq.jsx';
 import Partners from './pages/Partners.jsx';
 import PartnerEnquiry from './pages/PartnerEnquiry.jsx';
+import Privacy from './pages/Privacy.jsx';
 import { SPACES } from './data.js';
 
 export default function App() {
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="partners" element={<Partners />} />
         <Route path="partner-enquiry" element={<PartnerEnquiry />} />
+        <Route path="privacy-policy" element={<Privacy />} />
         <Route path="*" element={<Home />} />
       </Route>
     </Routes>

@@ -8,15 +8,15 @@ const formFor = (id) => `${PARTNER_FORM}?type=${id}`;
 const VISIT = '/contact?type=Book a tour';
 const tel = `tel:${SITE.phone.replace(/\s/g, '')}`;
 
-const STATS = [['02', 'Spaces running'], ['100', 'Seats'], ['10', 'Private offices'], ['Full', 'Lemoria Home']];
-const TRUST = [['1', 'written agreement for everything'], ['12', 'monthly statements a year'], ['0', 'call centres, a local team'], ['100%', 'occupied at Lemoria Home']];
+const STATS = [['02', 'Spaces running'], ['86', 'Seats'], ['10', 'Private offices']];
+const TRUST = [['1', 'written agreement for everything'], ['12', 'monthly statements a year']];
 const TYPE_IMG = { owner: 'owners-card', channel: 'channel', corporate: 'corporate', supplier: 'suppliers', brand: 'events' };
 const GALLERY = [
   ['window-workspace', 'Window-side workspace'], ['lounge', 'Members’ lounge'], ['open-workspace', 'Open workspace'],
   ['office-suites', 'Private office suites'], ['breakout', 'Breakout lounge'],
 ];
 const MODELS = [
-  ['Revenue share', 'We share what the space earns every month. You earn more as seats fill, with full monthly statements.'],
+  // ['Revenue share', 'We share what the space earns every month. You earn more as seats fill, with full monthly statements.'],
   ['Management agreement', 'You invest in the space, we run it for a fee with our brand, sales and operations team.', true],
   ['Fixed lease', 'A fixed monthly rent on a long-term agreement, whatever the occupancy. Predictable from day one.'],
 ];

@@ -113,7 +113,7 @@ export const SPACES = {
       { name: 'Dedicated Seat', image: IMG.desk, desc: 'Your own desk, every day.' },
       { name: 'Focus Cabin', image: IMG.focus, desc: 'A quiet single-person cabin. 6 available.' },
     ],
-    facts: [['100', 'Seats'], ['6', 'Focus cabins'], ['8 AM – 9 PM', 'Mon – Sat']],
+    facts: [['86', 'Seats'], ['6', 'Focus cabins'], ['8 AM – 9 PM', 'Mon – Sat']],
     cta: { label: 'Book seats', to: '/book?tab=seats' },
   },
   'private-cabins': {
@@ -214,7 +214,7 @@ export const HOME = {
   },
   // Approximate figures — keep them approximate.
   stats: [
-    { n: '100', l: 'Seats', icon: 'chair' },
+    { n: '86', l: 'Seats', icon: 'chair' },
     { n: '10', l: 'Private offices', icon: 'door' },
     { n: '6', l: 'Focus cabins', icon: 'lock' },
     { n: '8 AM – 9 PM', l: 'Mon – Sat', icon: 'clock' },
@@ -251,7 +251,7 @@ export const AMENITIES = [
 export const FAQ = [
   { q: 'Where is Lemoria Luxe located?', a: `Lemoria Luxe is a premium coworking space off Gandhipuram, at ${SITE.address}.` },
   { q: 'What workspaces does Lemoria Luxe offer?', a: 'Hot desks, dedicated seats, focus cabins, private offices, a conference room, day passes and virtual offices.' },
-  { q: 'How many seats does Lemoria Luxe have?', a: 'About 100 seats across our two spaces, Lemoria Central and Lemoria Home, including 10 private offices, 6 focus cabins and an outdoor work area.' },
+  { q: 'How many seats does Lemoria Luxe have?', a: 'About 86 seats across our two spaces, Lemoria Central and Lemoria Home, including 10 private offices, 6 focus cabins and an outdoor work area.' },
   { q: 'Can I book just one seat?', a: 'Yes. Book a single seat for a day, a week or a month.' },
   { q: 'Can I book the conference room without a membership?', a: 'Yes. The conference room seats about 10 and can be booked by the hour by anyone.' },
   { q: 'How much does a coworking space in Coimbatore cost at Lemoria Luxe?', a: 'It depends on the workspace and the length of your plan. Send us an enquiry and we will share the price the same day.' },
