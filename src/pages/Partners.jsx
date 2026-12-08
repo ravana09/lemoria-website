@@ -1,14 +1,14 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
-import { PARTNER_FORM, PARTNER_TYPES, SITE } from '../data.js';
+import { LOCATIONS, PARTNER_FORM, PARTNER_TYPES, SITE, directionsFor } from '../data.js';
 
 const IMG = '/images/partners/';
 const formFor = (id) => `${PARTNER_FORM}?type=${id}`;
 const VISIT = '/contact?type=Book a tour';
 const tel = `tel:${SITE.phone.replace(/\s/g, '')}`;
 
-const STATS = [['02', 'Spaces running'], ['86', 'Seats'], ['10', 'Private offices']];
+const STATS = [['02', 'Spaces running'], ['80', 'Seats'], ['10', 'Private offices']];
 const TRUST = [['1', 'written agreement for everything'], ['12', 'monthly statements a year']];
 const TYPE_IMG = { owner: 'owners-card', channel: 'channel', corporate: 'corporate', supplier: 'suppliers', brand: 'events' };
 const GALLERY = [
@@ -126,7 +126,11 @@ export default function Partners() {
                 </div>
               ))}
             </div>
-            <Link to={formFor('owner')} className="btn btn-primary">Tell us about your space</Link>
+            <div className="pt-owner-btns">
+              <Link to={formFor('owner')} className="btn btn-primary">Tell us about your space</Link>
+              {/* directions to our running space (Lemoria Central), for owners who want to see one first */}
+              <a href={directionsFor(LOCATIONS.find((l) => l.status === 'open') || LOCATIONS[0])} target="_blank" rel="noreferrer" className="btn btn-outline"><Icon name="pin" size={18} /> Get directions</a>
+            </div>
           </div>
         </div>
       </section>

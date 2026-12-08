@@ -32,11 +32,12 @@ export function Mark({ size = 36, tone = 'original', colors }) {
 
 const TAGLINE = 'BEYOND NUMBERS';
 
-export default function Logo({ size = 36, tone = 'deep' }) {
+// stacked: the official layout, symbol centred above the name (as on the Instagram profile and signage).
+export default function Logo({ size = 36, tone = 'deep', stacked = false }) {
   const [a, b, c] = LOGO_GRADIENTS[tone] || LOGO_GRADIENTS.deep;
   const gradient = { backgroundImage: `linear-gradient(90deg, ${a}, ${b} 55%, ${c})` };
   return (
-    <span className={`logo logo-${tone}`} style={{ '--lh': `${size}px` }}>
+    <span className={`logo logo-${tone} ${stacked ? 'logo-stack' : ''}`} style={{ '--lh': `${size}px` }}>
       <Mark size={size} tone={tone} />
       <span className="logo-type">
         <b style={gradient}>LEMORIA</b>

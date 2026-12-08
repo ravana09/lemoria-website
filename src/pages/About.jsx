@@ -1,10 +1,15 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Img from '../components/Img.jsx';
 import Icon from '../components/Icon.jsx';
 import { ArtBanner, CtaBand, Head, Num } from '../components/Blocks.jsx';
 import { TeamArt } from '../components/Illustrations.jsx';
-import MapFrame from '../components/MapFrame.jsx';
-import { ABOUT, HOME, IMG, MAP_LINK, SITE } from '../data.js';
+import PlacesMap from '../components/PlacesMap.jsx';
+import { ABOUT, HOME, IMG, LOCATIONS, directionsFor } from '../data.js';
+
+const STATUS = { open: 'Now open', full: 'Seats full', soon: 'Opening soon' };
+const COUNT = ['One space', 'Two spaces', 'Three spaces', 'Four spaces'][LOCATIONS.length - 1] || `${LOCATIONS.length} spaces`;
+const SPACES_TITLE = `${COUNT} in Coimbatore`;
 
 const FACTS = HOME.stats.slice(0, 3);
 const MV = [
@@ -41,22 +46,65 @@ export default function About() {
         </div>
       </section>
 
-      {/* Find us: details beside the map */}
-      <section className="section" id="sec-find">
-        <div className="container ab-loc">
-          <div>
-            <Head eyebrow="Find us" title="On Gandhipuram, Coimbatore" />
-            <ul className="info-list">
-              <li><span className="icbox"><Icon name="pin" size={22} /></span><div><small>Address</small><span>{SITE.address}</span></div></li>
-              <li><span className="icbox"><Icon name="clock" size={22} /></span><div><small>Open</small><span>{SITE.hours}</span></div></li>
-            </ul>
-            <a className="btn btn-outline" href={MAP_LINK} target="_blank" rel="noreferrer"><Icon name="pin" size={18} /> Get directions</a>
-          </div>
-          <MapFrame className="ab-map" />
-        </div>
-      </section>
+      {/* Find us (previous design): both spaces beside the map; choosing a space moves the map there */}
+      {/* <FindUs /> */}
+
+      {/* Find us: one wide row per space, with its own Get directions button */}
+      <FindUsRows />
 
       <CtaBand />
     </>
+  );
+}
+
+function FindUs() {
+  const [active, setActive] = useState(0);
+  return (
+    <section className="section" id="sec-find">
+      <div className="container ab-loc">
+        <div>
+          <Head eyebrow="Find us" title={SPACES_TITLE} />
+          <div className="ab-places">
+            {LOCATIONS.map((p, i) => (
+              <div key={p.id} className={`ab-place ${i === active ? 'is-on' : ''}`}>
+                <button type="button" className="ab-place-head" aria-pressed={i === active} onClick={() => setActive(i)}>
+                  <span><b>{p.name}</b><small>{p.area}</small></span>
+                  <span className={`pl-status is-${p.status}`}><i aria-hidden="true" />{STATUS[p.status]}</span>
+                </button>
+                <ul className="info-list">
+                  <li><span className="icbox"><Icon name="pin" size={20} /></span><div><small>Address</small><span>{p.address}</span></div></li>
+                  {p.hours && <li><span className="icbox"><Icon name="clock" size={20} /></span><div><small>Open</small><span>{p.hours}</span></div></li>}
+                </ul>
+                <a className="btn btn-outline" href={directionsFor(p)} target="_blank" rel="noreferrer"><Icon name="pin" size={18} /> Get directions</a>
+              </div>
+            ))}
+          </div>
+        </div>
+        <PlacesMap places={LOCATIONS} active={active} className="ab-map" />
+      </div>
+    </section>
+  );
+}
+
+function FindUsRows() {
+  return (
+    <section className="section" id="sec-find">
+      <div className="container">
+        <Head eyebrow="Find us" title={SPACES_TITLE} />
+        <div className="ab-rows">
+          {LOCATIONS.map((p, i) => (
+            <div key={p.id} className="ab-row">
+              <span className="ab-row-n">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{p.name}</h3>
+                <p className="ab-row-area">{p.area} <span className={`pl-status is-${p.status}`}><i aria-hidden="true" />{STATUS[p.status]}</span></p>
+              </div>
+              <p className="ab-row-addr">{p.address}{p.hours && <small>{p.hours}</small>}</p>
+              <a className="btn btn-primary" href={directionsFor(p)} target="_blank" rel="noreferrer"><Icon name="pin" size={18} /> Get directions</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

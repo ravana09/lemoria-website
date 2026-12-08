@@ -10,7 +10,7 @@ const NEEDS = [
   { label: 'Hot desk', icon: 'chair', note: 'Any open seat, daily or monthly' },
   { label: 'Private office', icon: 'door', note: 'For teams of about 4 to 8' },
   { label: 'Conference room', icon: 'present', note: 'Seats about 10, by the hour' },
-  { label: 'Day pass', icon: 'sun', note: 'One full day, 8 AM to 9 PM' },
+  { label: 'Day pass', icon: 'sun', note: 'One full day, 9 AM to 9 PM' },
   { label: 'Virtual office', icon: 'mail', note: 'Business address and mail' },
 ];
 

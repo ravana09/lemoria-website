@@ -101,6 +101,10 @@
 .logo-type b { font-family: 'Cormorant Garamond', 'Cormorant', Georgia, serif; font-weight: 500; font-size: calc(var(--lh) * .8); line-height: .72; letter-spacing: .07em; margin-right: -.07em; padding-top: .06em; }
 .logo-type small { display: flex; justify-content: space-between; font-family: 'Montserrat', 'Manrope', sans-serif; font-weight: 300; font-size: calc(var(--lh) * .22); line-height: 1; margin-top: calc(var(--lh) * .11); text-transform: uppercase; }
 .logo-type small i { font-style: normal; }
+/* stacked (official) layout: symbol centred over LEMORIA, tagline spread to the same width */
+.logo-stack { flex-direction: column; align-items: center; gap: calc(var(--lh) * .22); }
+.logo-stack .logo-type b { font-size: calc(var(--lh) * .6); }
+.logo-stack .logo-type small { font-size: max(7px, calc(var(--lh) * .19)); margin-top: calc(var(--lh) * .14); }
 
 /* ---------- stats: a white card overlapping the hero ---------- */
 .stats { background: transparent; color: var(--ink); padding: 0; position: relative; z-index: 3; margin-top: -64px; }

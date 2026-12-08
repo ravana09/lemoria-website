@@ -20,17 +20,22 @@ const HINTS = {
   brand: 'Tell us about the event or brand idea',
 };
 
+// GSTIN: 2-digit state code, PAN (5 letters, 4 digits, 1 letter), entity number, 'Z', check character.
+const GSTIN = /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
+const mapsFor = (lat, lng) => `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+
 const EMPTY = {
   name: '', company: '', phone: '', email: '', message: '', website: '',
   spaces: '1', area: '', capacity: '', floors: '', locality: '', propertyType: PROPERTY[0].label, condition: CONDITION[0].label,
   availableFrom: '', model: MODEL[0].label, referSeats: REFER[0].label, registration: '', teamSeats: '', fromWhen: '', offer: '',
+  mapLink: '', gst: '', supplierAddress: '',
 };
 // Only the fields that belong to the chosen partner type are sent.
 const FIELDS_FOR = {
-  owner: ['spaces', 'area', 'capacity', 'floors', 'locality', 'propertyType', 'condition', 'availableFrom', 'model'],
+  owner: ['spaces', 'area', 'capacity', 'floors', 'locality', 'mapLink', 'propertyType', 'condition', 'availableFrom', 'model'],
   channel: ['referSeats', 'registration'],
   corporate: ['teamSeats', 'fromWhen'],
-  supplier: ['offer'],
+  supplier: ['offer', 'gst', 'supplierAddress'],
   brand: [],
 };
 
@@ -43,6 +48,17 @@ export default function PartnerEnquiry() {
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('idle');
   const [failMsg, setFailMsg] = useState('');
+  const [locState, setLocState] = useState('');
+  // Fills the Google Maps link with the visitor's current position (for owners standing at their property).
+  function useMyLocation() {
+    if (!navigator.geolocation) { setLocState('Your browser cannot share its location. Paste a Google Maps link instead.'); return; }
+    setLocState('Finding your location…');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { setF((x) => ({ ...x, mapLink: mapsFor(pos.coords.latitude, pos.coords.longitude) })); setLocState('Location added. Check it with “Open in Google Maps”.'); },
+      () => setLocState('Could not get your location. Paste a Google Maps link instead.'),
+      { enableHighAccuracy: true, timeout: 15000 },
+    );
+  }
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
   const pick = (k) => (v) => setF((x) => ({ ...x, [k]: v }));
   const chosen = PARTNER_TYPES.find((t) => t.id === type);
@@ -53,10 +69,13 @@ export default function PartnerEnquiry() {
     if (f.name.trim().length < 2) er.name = 'Please enter your name';
     if (f.phone.replace(/\D/g, '').length < 10) er.phone = 'Please enter a valid phone number';
     if (!/^\S+@\S+\.\S+$/.test(f.email)) er.email = 'Please enter a valid email';
+    if (type === 'supplier' && f.gst.trim() && !GSTIN.test(f.gst.trim().toUpperCase())) er.gst = 'Please enter a valid 15-character GST number';
+    if (type === 'owner' && f.mapLink.trim() && !/^https?:\/\//i.test(f.mapLink.trim())) er.mapLink = 'Please paste a link that starts with https://';
     setErrors(er);
     if (Object.keys(er).length) { document.getElementById(`pe-${Object.keys(er)[0]}`)?.focus(); return; }
     const payload = { partnerType: chosen.title, name: f.name, company: f.company, phone: f.phone, email: f.email, message: f.message, website: f.website };
-    FIELDS_FOR[type].forEach((k) => { payload[k] = f[k]; });
+    FIELDS_FOR[type].forEach((k) => { payload[k] = f[k].trim(); });
+    if (payload.gst) payload.gst = payload.gst.toUpperCase();
     if (type === 'owner' && fac.length) payload.facilities = fac.join(', ');
     setState('sending');
     try { await submitPartner(payload); setState('done'); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { setFailMsg(x.message); setState('error'); }
@@ -131,6 +150,16 @@ export default function PartnerEnquiry() {
                   {input('capacity', 'Seats it can hold', { inputMode: 'numeric', placeholder: 'e.g. 80' }, 'Not sure? Leave blank, we’ll estimate')}
                   {input('floors', 'Floors available', { placeholder: 'e.g. 2nd and 3rd floor' })}
                   {input('locality', 'Area / locality', { placeholder: 'e.g. Race Course, Coimbatore' })}
+                  <div className="field pe-map">
+                    <label htmlFor="pe-mapLink">Google Maps location</label>
+                    <input id="pe-mapLink" type="url" inputMode="url" value={f.mapLink} onChange={set('mapLink')} aria-invalid={!!errors.mapLink} placeholder="Paste the Google Maps link of the property" />
+                    <div className="pe-map-btns">
+                      <button type="button" className="btn btn-outline btn-sm" onClick={useMyLocation}><Icon name="pin" size={16} /> Use my current location</button>
+                      <a className="btn btn-outline btn-sm" href={f.mapLink && /^https?:\/\//i.test(f.mapLink) ? f.mapLink : `https://www.google.com/maps/search/${encodeURIComponent(f.locality || 'Coimbatore')}`} target="_blank" rel="noreferrer"><Icon name="arrowUR" size={16} /> Open in Google Maps</a>
+                    </div>
+                    <small className="pe-hint" aria-live="polite">{locState || 'In Google Maps, tap the property, then Share › Copy link, and paste it here.'}</small>
+                    {errors.mapLink && <span className="err">{errors.mapLink}</span>}
+                  </div>
                   {select('propertyType', 'Property type', PROPERTY)}
                   {select('condition', 'Current condition', CONDITION)}
                   {input('availableFrom', 'Available from', { type: 'month' })}
@@ -168,6 +197,10 @@ export default function PartnerEnquiry() {
               <fieldset className="pe-box">
                 <legend>3 · What you supply</legend>
                 {input('offer', 'Products or services', { placeholder: 'e.g. office furniture, housekeeping' })}
+                <div className="pe-grid">
+                  {input('gst', 'GST number', { placeholder: '33ABCDE1234F1Z5', maxLength: 15, autoCapitalize: 'characters', style: { textTransform: 'uppercase' } }, 'Optional, 15 characters')}
+                  {input('supplierAddress', 'Business address', { autoComplete: 'street-address', placeholder: 'Door no., street, area, city, PIN' })}
+                </div>
               </fieldset>
             )}
 

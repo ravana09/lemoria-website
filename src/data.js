@@ -10,7 +10,7 @@ export const SITE = {
   email: 'info@lemoria.space',
   address: 'Door No. 3A & 3B, Second Floor, 234, SR Enclave, R. Chinnaswamy Naidu Street, New Siddhapudur, Coimbatore, Tamil Nadu 641044',
   area: 'Gandhipuram, Coimbatore',
-  hours: 'Mon – Sat, 8:00 AM – 9:00 PM',
+  hours: 'Mon – Sat, 9:00 AM – 9:00 PM',
   // Exact Google Maps location ("Lemoria Central")
   geo: { lat: 11.0212345, lng: 76.9724079 },
   mapsPlace: 'https://www.google.com/maps/place/Lemoria+Central/@11.0212345,76.9724079,17z/data=!4m6!3m5!1s0x3ba859701442ad43:0xc40989711ae5cb2f!8m2!3d11.0212345!4d76.9724079!16s%2Fg%2F11_0glvd_s',
@@ -113,7 +113,7 @@ export const SPACES = {
       { name: 'Dedicated Seat', image: IMG.desk, desc: 'Your own desk, every day.' },
       { name: 'Focus Cabin', image: IMG.focus, desc: 'A quiet single-person cabin. 6 available.' },
     ],
-    facts: [['86', 'Seats'], ['6', 'Focus cabins'], ['8 AM – 9 PM', 'Mon – Sat']],
+    facts: [['80', 'Seats'], ['6', 'Focus cabins'], ['9 AM – 9 PM', 'Mon – Sat']],
     cta: { label: 'Book seats', to: '/book?tab=seats' },
   },
   'private-cabins': {
@@ -146,10 +146,10 @@ export const SPACES = {
     intro: 'Enjoy a day in our elegant workspace with fast Wi-Fi and the pantry. The easiest way to experience Lemoria Luxe.',
     includes: ['Any open seat', 'High-speed Wi-Fi', 'Pantry', 'Phone booths', 'Outdoor work area', 'Add the conference room'],
     types: [
-      { name: 'Seat for the Day', image: IMG.focus, desc: 'One seat, 8 AM to 9 PM.' },
+      { name: 'Seat for the Day', image: IMG.focus, desc: 'One seat, 9 AM to 9 PM.' },
       { name: 'Team Day', image: IMG.collab, desc: 'A few seats together for a day.' },
     ],
-    facts: [['8 AM – 9 PM', 'One full day'], ['Any', 'Open seat'], ['No', 'Commitment']],
+    facts: [['9 AM – 9 PM', 'One full day'], ['Any', 'Open seat'], ['No', 'Commitment']],
     cta: { label: 'Book a day pass', to: '/book?tab=seats' },
   },
   'virtual-office': {
@@ -186,7 +186,7 @@ export const TEAM_SIZES = [
 ];
 export const MAX_SEATS = 15; // approximate open-workspace capacity; larger teams are pointed to private offices
 export const DURATIONS = ['Day', 'Week', 'Month', '3 Months+'];
-export const TIME_SLOTS = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
+export const TIME_SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'];
 
 // Plans page. TODO: replace with Lemoria Luxe's real plans (names, prices, inclusions) when shared.
 export const PLANS = [
@@ -214,10 +214,10 @@ export const HOME = {
   },
   // Approximate figures — keep them approximate.
   stats: [
-    { n: '86', l: 'Seats', icon: 'chair' },
+    { n: '80', l: 'Seats', icon: 'chair' },
     { n: '10', l: 'Private offices', icon: 'door' },
     { n: '6', l: 'Focus cabins', icon: 'lock' },
-    { n: '8 AM – 9 PM', l: 'Mon – Sat', icon: 'clock' },
+    { n: '9 AM – 9 PM', l: 'Mon – Sat', icon: 'clock' },
   ],
   // "Built for the way you work" — who Lemoria Luxe is for. Each card links to the best-fit workspace.
   personas: [
@@ -251,7 +251,7 @@ export const AMENITIES = [
 export const FAQ = [
   { q: 'Where is Lemoria Luxe located?', a: `Lemoria Luxe is a premium coworking space off Gandhipuram, at ${SITE.address}.` },
   { q: 'What workspaces does Lemoria Luxe offer?', a: 'Hot desks, dedicated seats, focus cabins, private offices, a conference room, day passes and virtual offices.' },
-  { q: 'How many seats does Lemoria Luxe have?', a: 'About 86 seats across our two spaces, Lemoria Central and Lemoria Home, including 10 private offices, 6 focus cabins and an outdoor work area.' },
+  { q: 'How many seats does Lemoria Luxe have?', a: 'About 80 seats across our two spaces, Lemoria Central and Lemoria Home, including 10 private offices, 6 focus cabins and an outdoor work area.' },
   { q: 'Can I book just one seat?', a: 'Yes. Book a single seat for a day, a week or a month.' },
   { q: 'Can I book the conference room without a membership?', a: 'Yes. The conference room seats about 10 and can be booked by the hour by anyone.' },
   { q: 'How much does a coworking space in Coimbatore cost at Lemoria Luxe?', a: 'It depends on the workspace and the length of your plan. Send us an enquiry and we will share the price the same day.' },

@@ -8,6 +8,7 @@ const FIELDS = { // allowed fields and their max length
   // partner form (/partner-enquiry)
   partnerType: 40, spaces: 20, area: 20, capacity: 20, floors: 80, locality: 120, propertyType: 60, condition: 60,
   availableFrom: 20, model: 40, facilities: 200, referSeats: 20, registration: 60, teamSeats: 20, fromWhen: 20, offer: 200,
+  mapLink: 400, gst: 15, supplierAddress: 300,
 };
 
 // Returns { data } with only known, trimmed fields, or { error } with a message for the visitor.

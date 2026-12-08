@@ -5,7 +5,7 @@ const BRAND = {
   name: 'Lemoria Luxe',
   phone: '+91 73580 07200', // keep in sync with SITE.phone in src/data.js
   address: 'Door No. 3A & 3B, Second Floor, 234, SR Enclave, R. Chinnaswamy Naidu Street, New Siddhapudur, Coimbatore, Tamil Nadu 641044',
-  hours: 'Mon – Sat, 8:00 AM – 9:00 PM',
+  hours: 'Mon – Sat, 9:00 AM – 9:00 PM',
   gold: '#946B2C',
   ink: '#1A1814',
 };
@@ -19,12 +19,12 @@ const LABELS = {
 // Partner enquiries: the details in two groups, in this order.
 const PARTNER_CONTACT = { received: 'Received on', partnerType: 'Partner type', name: 'Name', company: 'Company', phone: 'Phone', email: 'Email' };
 const PARTNER_DETAILS = {
-  spaces: 'Number of spaces', area: 'Total area', capacity: 'Seats it can hold', floors: 'Floors', locality: 'Locality',
+  spaces: 'Number of spaces', area: 'Total area', capacity: 'Seats it can hold', floors: 'Floors', locality: 'Locality', mapLink: 'Google Maps location',
   propertyType: 'Property type', condition: 'Condition', availableFrom: 'Available from', model: 'Preferred model', facilities: 'Facilities',
   referSeats: 'Seats they can refer a month', registration: 'Registration no.', teamSeats: 'Seats needed', fromWhen: 'From when',
-  offer: 'What they offer', message: 'Message', page: 'Sent from page',
+  offer: 'What they offer', gst: 'GST number', supplierAddress: 'Business address', message: 'Message', page: 'Sent from page',
 };
-const DETAILS_TITLE = { 'Space owner': 'About the space', 'Channel partner': 'About their clients', 'Corporate team': 'About the team' };
+const DETAILS_TITLE = { 'Space owner': 'About the space', 'Channel partner': 'About their clients', 'Corporate team': 'About the team', Supplier: 'About the supplier' };
 const KIND_TITLES = { enquiry: 'Enquiry', seats: 'Seat booking request', conference: 'Conference cabin booking request', partner: 'Partner enquiry' };
 
 // Date and time the enquiry was received, in Indian time, e.g. "Mon, 16 Nov 2026, 4:35 PM IST".
@@ -93,7 +93,7 @@ function buildPartnerCustomerEmail(raw) {
   const data = partnerData(raw);
   const first = oneLine(data.name).split(' ')[0];
   const owner = data.partnerType === 'Space owner';
-  const shared = rows(data, { partnerType: 'Partner type', company: 'Company', spaces: 'Number of spaces', area: 'Total area', capacity: 'Seats it can hold', locality: 'Locality', model: 'Preferred model', referSeats: 'Seats you can refer a month', teamSeats: 'Seats needed', fromWhen: 'From when', offer: 'What you offer' });
+  const shared = rows(data, { partnerType: 'Partner type', company: 'Company', spaces: 'Number of spaces', area: 'Total area', capacity: 'Seats it can hold', locality: 'Locality', model: 'Preferred model', referSeats: 'Seats you can refer a month', teamSeats: 'Seats needed', fromWhen: 'From when', offer: 'What you offer', gst: 'GST number', supplierAddress: 'Business address' });
   const intro = owner
     ? 'Thank you for your interest in partnering with Lemoria Luxe. Our partnerships team has your details and will call you within 2 working days to talk about your space and arrange a site visit.'
     : 'Thank you for your interest in partnering with Lemoria Luxe. Our partnerships team has your details and will call you within 2 working days.';

@@ -11,7 +11,7 @@ export const WORKSPACE_TYPES = [
   { label: 'Team seats', icon: 'users', note: 'Several seats for your team', was: ['Team seats (company)'] },
   { label: 'Conference room', icon: 'present', note: 'Seats about 10, by the hour', was: ['Conference cabin'] },
   { label: 'Private office', icon: 'door', note: 'For teams of about 4 to 8', was: ['Private cabin'] },
-  { label: 'Day pass', icon: 'sun', note: 'One full day, 8 AM to 9 PM' },
+  { label: 'Day pass', icon: 'sun', note: 'One full day, 9 AM to 9 PM' },
   { label: 'Virtual office', icon: 'mail', note: 'Business address and mail' },
   { label: 'Book a tour', icon: 'calendar', note: 'Visit and see the space' },
   { label: 'General question', icon: 'book', note: 'Anything else', was: ['General enquiry'] },

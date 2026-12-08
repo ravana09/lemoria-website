@@ -391,3 +391,41 @@
   .pp-toc { position: static; }
 }
 .note a { color: var(--gold-dark); text-decoration: underline; }
+
+/* About › Find us: both spaces, each with its own directions; the chosen one shows on the map */
+#sec-find .ab-loc { align-items: stretch; }
+.ab-map.pm { position: relative; height: auto; min-height: 460px; border-radius: var(--radius); }
+.ab-places { display: grid; gap: 14px; }
+.ab-place { padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; transition: border-color .2s, box-shadow .2s; }
+.ab-place.is-on { border-color: var(--gold); box-shadow: var(--shadow); }
+.ab-place-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; min-height: 44px; }
+.ab-place-head b { display: block; font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.1; color: var(--ink); }
+.ab-place-head small { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dark); }
+.ab-place .info-list { margin: 14px 0 16px; }
+.ab-place .btn { padding: 12px 20px; }
+@media (max-width: 900px) { .ab-map.pm { min-height: 320px; } }
+@media (max-width: 420px) { .ab-place-head { flex-wrap: wrap; } .ab-place .btn { width: 100%; } }
+
+/* Partner form: Google Maps location for space owners */
+.pe-map { grid-column: 1 / -1; }
+.pe-map-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.pe-map-btns .btn { letter-spacing: .06em; padding: 10px 16px; font-size: 12px; }
+@media (max-width: 600px) { .pe-map-btns .btn { flex: 1 1 100%; } }
+.pt-owner-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 600px) { .pt-owner-btns .btn { flex: 1 1 100%; } }
+
+/* About › Find us: one wide row per space (number, name, address, Get directions) */
+.ab-rows { border-top: 1px solid var(--line); }
+.ab-row { display: grid; grid-template-columns: 90px minmax(0, 1.2fr) minmax(0, 1.6fr) auto; gap: 24px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--line); }
+.ab-row-n { font-family: var(--serif); font-size: 56px; line-height: 1; color: var(--gold); font-variant-numeric: lining-nums; }
+.ab-row h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.2vw, 40px); line-height: 1.08; transition: color .2s; }
+.ab-row:hover h3 { color: var(--gold-dark); }
+.ab-row-area { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-dark); }
+.ab-row-addr { margin: 0; font-size: 15px; color: #4A4A4A; }
+.ab-row-addr small { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); }
+@media (max-width: 900px) {
+  .ab-row { grid-template-columns: 56px minmax(0, 1fr); gap: 14px 18px; }
+  .ab-row-n { font-size: 40px; }
+  .ab-row-addr, .ab-row .btn { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 420px) { .ab-row .btn { justify-self: stretch; } }

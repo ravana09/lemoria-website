@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="container">
           <div className="ft-grid">
             <div className="ft-brand">
-              <Logo size={44} tone="original" />
+              <Logo size={58} tone="original" stacked />
               <p>Premium coworking and managed offices on Gandhipuram, Coimbatore.</p>
               <p className="ft-hours"><Icon name="clock" size={16} />{SITE.hours}</p>
             </div>
