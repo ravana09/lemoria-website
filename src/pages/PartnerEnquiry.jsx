@@ -9,7 +9,7 @@ const opts = (list) => list.map((label) => ({ label }));
 const SPACES = opts(['1', '2', '3', '4 or more']);
 const PROPERTY = opts(['Commercial building', 'Floor in a building', 'Independent house / villa', 'Under construction']);
 const CONDITION = opts(['Bare shell', 'Warm shell (AC, lights, washrooms)', 'Fully furnished office', 'Already a coworking space']);
-const MODEL = opts(['Not sure yet', 'Revenue share', 'Management agreement', 'Fixed lease']);
+const MODEL = opts(['Not sure yet', 'Management agreement', 'Fixed lease']);
 const REFER = opts(['1–10 seats', '10–50 seats', '50+ seats']);
 const FACILITIES = ['Parking', 'Lift', 'Power backup', 'Central AC', 'Washrooms on the floor'];
 const HINTS = {
@@ -69,7 +69,7 @@ export default function PartnerEnquiry() {
     if (f.name.trim().length < 2) er.name = 'Please enter your name';
     if (f.phone.replace(/\D/g, '').length < 10) er.phone = 'Please enter a valid phone number';
     if (!/^\S+@\S+\.\S+$/.test(f.email)) er.email = 'Please enter a valid email';
-    if (type === 'supplier' && f.gst.trim() && !GSTIN.test(f.gst.trim().toUpperCase())) er.gst = 'Please enter a valid 15-character GST number';
+    if (type === 'supplier' && f.gst.trim() && !GSTIN.test(f.gst.trim().toUpperCase())) er.gst = 'Please enter a valid 15-character GSTIN';
     if (type === 'owner' && f.mapLink.trim() && !/^https?:\/\//i.test(f.mapLink.trim())) er.mapLink = 'Please paste a link that starts with https://';
     setErrors(er);
     if (Object.keys(er).length) { document.getElementById(`pe-${Object.keys(er)[0]}`)?.focus(); return; }
@@ -198,7 +198,7 @@ export default function PartnerEnquiry() {
                 <legend>3 · What you supply</legend>
                 {input('offer', 'Products or services', { placeholder: 'e.g. office furniture, housekeeping' })}
                 <div className="pe-grid">
-                  {input('gst', 'GST number', { placeholder: '33ABCDE1234F1Z5', maxLength: 15, autoCapitalize: 'characters', style: { textTransform: 'uppercase' } }, 'Optional, 15 characters')}
+                  {input('gst', 'GSTIN', { placeholder: '33ABCDE1234F1Z5', maxLength: 15, autoCapitalize: 'characters', style: { textTransform: 'uppercase' } }, 'Optional, 15-character GSTIN')}
                   {input('supplierAddress', 'Business address', { autoComplete: 'street-address', placeholder: 'Door no., street, area, city, PIN' })}
                 </div>
               </fieldset>

@@ -24,7 +24,7 @@ export function Mark({ size = 36, tone = 'original', colors }) {
       </defs>
       <g fill="none" stroke={`url(#g${id})`} strokeLinecap="round" strokeLinejoin="round">
         <path strokeWidth="16" d="M197 12 L389 326 H9 Z" />
-        <path strokeWidth="7" d="M93 326 L243 105 L302 213 H170 M170 213 L240 326 L302 213" />
+        <path strokeWidth="7" d="M93 326 L249 97 L320 213 H170 M170 213 L240 326 L320 213" />
       </g>
     </svg>
   );

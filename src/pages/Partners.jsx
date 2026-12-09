@@ -22,7 +22,7 @@ const MODELS = [
 ];
 const PROMISES = [
   ['Payouts on a fixed date', 'Your share or rent is paid on the same date every month.'],
-  ['Open books', 'Monthly statements of occupancy and income for revenue-share partners.'],
+  ['Open books', 'Monthly statements of occupancy and income for the spaces we manage.'],
   ['Your property, cared for', 'Housekeeping, maintenance and security handled by our team.'],
   ['One named manager', 'A single person who answers your calls, not a helpline.'],
   ['Clear exit terms', 'Notice periods and hand-back condition agreed on day one.'],

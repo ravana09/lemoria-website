@@ -17,7 +17,7 @@ export const ROUTES = {
   '/book': ['Book a Seat or Meeting Room Online | Lemoria Luxe', 'Reserve coworking seats or the conference room at Lemoria Luxe, Coimbatore. Choose your date online and we confirm within 2 business hours.'],
   '/plans': ['Coworking Plans in Coimbatore | Lemoria Luxe', 'Flexible coworking plans at Lemoria Luxe, Coimbatore: flexi seats, dedicated seats, private offices and virtual offices.'],
   '/memberships': ['Coworking Plans in Coimbatore | Lemoria Luxe', 'Flexible coworking plans at Lemoria Luxe, Coimbatore: flexi seats, dedicated seats, private offices and virtual offices.'],
-  '/partners': ['Partner with Lemoria Luxe | Coworking in Coimbatore', 'Own a building, refer clients, supply offices or host events? Partner with Lemoria Luxe, the premium coworking brand in Coimbatore. Revenue share, management or lease.'],
+  '/partners': ['Partner with Lemoria Luxe | Coworking in Coimbatore', 'Own a building, refer clients, supply offices or host events? Partner with Lemoria Luxe, the premium coworking brand in Coimbatore. Management or lease models.'],
   '/partner-enquiry': ['Partner Enquiry | Lemoria Luxe, Coimbatore', 'Tell us about your space, clients or business. The Lemoria Luxe partnerships team calls you within 2 working days.'],
   '/privacy-policy': ['Privacy Policy | Lemoria Luxe, Coimbatore', 'How Lemoria Luxe collects, uses and protects your personal information when you visit our website, send an enquiry or book a workspace in Coimbatore.'],
   '/gallery': ['Photos of Lemoria Luxe Coworking Space, Coimbatore', 'Take a look inside Lemoria Luxe premium coworking space on Gandhipuram, Coimbatore: the workspace, private offices and conference room.'],
